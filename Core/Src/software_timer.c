@@ -1,0 +1,31 @@
+/*
+ * software_timer.c
+ *
+ *  Created on: Sep 30, 2025
+ *      Author: AnhThu
+ */
+
+#include "software_timer.h"
+
+#define MAX_TIMER 10
+
+int timer_counter[MAX_TIMER] ;
+int timer_flag[MAX_TIMER];
+
+void setTimer(int index, int duration){
+	if (index < MAX_TIMER){
+		timer_counter[index] = duration;
+		timer_flag[index] = 0;
+	}
+}
+
+void timerRun(){
+	for (int i = 0; i < MAX_TIMER; i++){
+		if (timer_counter[i] > 0){
+			timer_counter[i]--;
+			if (timer_counter[i] <= 0){
+				timer_flag[i] = 1;
+			}
+		}
+	}
+}
